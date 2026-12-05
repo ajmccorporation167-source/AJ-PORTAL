@@ -46,17 +46,25 @@
 
       if (!response.ok) {
         const detail = await response.text();
-        console.error('Supabase insert error:', response.status, detail);
+        // PostgREST devuelve JSON { code, message, details, hint }. Lo mostramos
+        // completo en consola para diagnosticar (p. ej. 23514 = regla CHECK violada).
+        let info = {};
+        try { info = JSON.parse(detail); } catch (_) { info = { message: detail }; }
+        console.error(
+          `[AJCM] Error al guardar el lead — HTTP ${response.status}`,
+          { code: info.code, message: info.message, details: info.details, hint: info.hint, enviado: data }
+        );
         // Límite de frecuencia de la base de datos (trigger leads_before_insert)
         if (detail.includes('rate_limit')) {
           return { ok: false, error: 'Ya recibimos tus mensajes recientes. Si necesitas algo urgente, escríbenos por WhatsApp.' };
         }
-        return { ok: false, error: 'No se pudo enviar tu información. Intenta de nuevo.' };
+        const ref = info.code ? `${response.status}/${info.code}` : `${response.status}`;
+        return { ok: false, error: `No se pudo enviar tu información. Intenta de nuevo o escríbenos por WhatsApp. (Código ${ref})` };
       }
 
       return { ok: true };
     } catch (err) {
-      console.error('Network error al enviar a Supabase:', err);
+      console.error('[AJCM] Error de red al enviar a Supabase (sin respuesta HTTP: CSP, CORS, bloqueador o sin internet):', err);
       return { ok: false, error: 'Error de conexión. Revisa tu internet e intenta otra vez.' };
     }
   }
