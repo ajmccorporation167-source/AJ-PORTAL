@@ -1132,6 +1132,8 @@ main > section.contact {
 .contact .whatsapp-btn:hover, .contact .whatsapp-btn:focus-visible,
 .contact .email-card:hover, .contact .email-card:focus-within { box-shadow: 0 10px 20px rgba(42, 53, 23, 0.12); }
 .contact .copy-tooltip { background: #3B4A20; color: #fff; }
+/* Marco del formulario más grueso */
+.contact .contact-panel.contact-panel--form { border: 3px solid var(--color-featured-gold); }
 .contact .whatsapp-btn, .contact .email-card, .contact .btn-subtle-download { border-color: rgba(138, 106, 10, 0.45); }
 /* El menú era translúcido: sobre blanco se aclaraba y el texto dorado perdía contraste */
 .nav { background: rgba(42, 53, 23, 0.96); }
