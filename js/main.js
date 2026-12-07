@@ -190,7 +190,7 @@
         e.stopImmediatePropagation();
         if (formStatus) {
           formStatus.textContent = 'Revisa los campos marcados en rojo antes de continuar.';
-          formStatus.style.color = '#f0a0a0';
+          formStatus.style.color = 'var(--color-error, #f0a0a0)';
         }
         // Enfoca el primer campo con error para navegación por teclado/lectores de pantalla
         const firstError = leadForm.querySelector('.has-error input, .has-error select, .has-error textarea');

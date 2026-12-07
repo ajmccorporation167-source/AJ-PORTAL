@@ -1091,3 +1091,47 @@ main > section.services { padding-bottom: clamp(48px, 6vw, 96px); } /* la presen
 .contact-panel--form .contact-panel__title,
 .whatsapp-btn__label,
 .email-card__address { color: var(--color-featured-gold); }
+
+/* =========================================================================
+   SECCIONES EN BLANCO — portada (1) y contacto (3). Servicios sigue en oliva.
+   Dentro de ellas se redefine la paleta: texto oliva y un oro más profundo
+   para que todo conserve contraste sobre blanco.
+   ========================================================================= */
+.hero,
+main > section.contact {
+  --color-beige: #2A3517;
+  --color-ash-navy: #4d5438;
+  --color-body-copy: #2A3517;
+  --color-featured-gold: #8a6a0a;
+  --color-gold-soft: #6f5608;
+  --color-hairline: rgba(42, 53, 23, 0.14);
+  --color-hairline-strong: rgba(42, 53, 23, 0.24);
+  --color-error: #b3261e;
+  background: var(--color-pure-white);
+  color: var(--color-beige);
+}
+.contact .field input,
+.contact .field textarea { border-bottom-color: rgba(42, 53, 23, 0.35); }
+.contact .field select {
+  border-bottom-color: rgba(42, 53, 23, 0.35);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A3517' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.contact .field input::placeholder,
+.contact .field textarea::placeholder { color: rgba(42, 53, 23, 0.5); }
+.contact .field input:focus,
+.contact .field select:focus,
+.contact .field textarea:focus { border-bottom-color: var(--color-featured-gold); }
+.contact .field.has-error input,
+.contact .field.has-error select,
+.contact .field.has-error textarea { border-bottom-color: var(--color-error); }
+.contact .field-error { color: var(--color-error); }
+/* El botón del formulario era blanco: sobre blanco pasa a oliva */
+.contact .contact-panel .btn--gold { background: #3B4A20; color: #fff; }
+.contact .contact-panel .btn--gold:hover,
+.contact .contact-panel .btn--gold:focus-visible { background: #2A3517; }
+.contact .whatsapp-btn:hover, .contact .whatsapp-btn:focus-visible,
+.contact .email-card:hover, .contact .email-card:focus-within { box-shadow: 0 10px 20px rgba(42, 53, 23, 0.12); }
+.contact .copy-tooltip { background: #3B4A20; color: #fff; }
+.contact .whatsapp-btn, .contact .email-card, .contact .btn-subtle-download { border-color: rgba(138, 106, 10, 0.45); }
+/* El menú era translúcido: sobre blanco se aclaraba y el texto dorado perdía contraste */
+.nav { background: rgba(42, 53, 23, 0.96); }

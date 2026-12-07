@@ -135,7 +135,7 @@
       leadForm.reset();
     } else {
       if (formStatus) {
-        formStatus.style.color = '#f0a0a0';
+        formStatus.style.color = 'var(--color-error, #f0a0a0)';
         formStatus.textContent = result.error;
       }
     }
